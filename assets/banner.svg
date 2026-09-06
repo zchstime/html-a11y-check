@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="HTML A11y Check">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#82bdb9"/></linearGradient></defs>
+  <rect width="1200" height="360" rx="28" fill="url(#g)"/><circle cx="1080" cy="70" r="170" fill="#fff" opacity=".06"/><circle cx="1110" cy="310" r="230" fill="#fff" opacity=".04"/>
+  <text x="70" y="155" fill="white" font-family="system-ui,sans-serif" font-size="64" font-weight="700">HTML A11y Check</text>
+  <text x="72" y="220" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="26">Local-first · Explainable · Zero runtime dependencies</text>
+  <text x="72" y="285" fill="#94a3b8" font-family="monospace" font-size="22">github.com/zchstime/html-a11y-check</text>
+</svg>
