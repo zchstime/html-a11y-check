@@ -4,9 +4,16 @@ from pathlib import Path
 class Checker(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(); self.findings=[]; self.labels=set(); self.inputs=[]; self.headings=[]; self.has_lang=False; self.pending=[]
+        self.id_lines = {}
     def add(self,rule,message,severity="error"): self.findings.append({"line":self.getpos()[0],"severity":severity,"rule":rule,"message":message})
     def handle_starttag(self,tag,attrs):
         a=dict(attrs); line=self.getpos()[0]
+        ident = a.get("id")
+        if ident:
+            if ident in self.id_lines:
+                self.add("duplicate-id", f"ID first used on line {self.id_lines[ident]} must be unique.")
+            else:
+                self.id_lines[ident] = line
         if tag=="html": self.has_lang=bool(a.get("lang"))
         if tag=="img" and "alt" not in a: self.add("image-alt","Image needs meaningful alt text or alt=\"\".")
         if tag=="label" and a.get("for"): self.labels.add(a["for"])
