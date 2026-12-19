@@ -38,6 +38,8 @@ Try the safe synthetic data under [`examples/`](examples/) or run `a11y-check --
 
 ## How it works
 
+The `duplicate-id` rule reports each repeated nonempty HTML ID at its source line and points back to the first use. IDs are case-sensitive. Give each control a unique ID and update its label's `for` attribute to match.
+
 ```text
 local input → deterministic analysis → evidence-rich report → portable output
 ```
